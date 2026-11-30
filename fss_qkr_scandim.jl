@@ -46,7 +46,7 @@ function dim_scan(d_values)
     display(plt_quality)
 end
 
-#dim_scan(d_vals)
+dim_scan(d_vals)
 
 function dim_scan2(d_vals)
     collapse_quality = Float64[]
@@ -75,7 +75,7 @@ function dim_scan2(d_vals)
     display(plt_quality)
 end
 
-dim_scan(d_vals)
+#dim_scan2(d_vals)
 
 function Kc_scan(d_values)
     Kc_values = Float64[]
