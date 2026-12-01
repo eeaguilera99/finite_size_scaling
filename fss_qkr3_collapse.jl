@@ -1,29 +1,24 @@
 ##
-include("imp_data_ex.jl")
+#include("imp_data_ex.jl")
 include("fss_qkr3_data_sampling.jl")
 
 
-"""
+#=
     finite_time_scaling(K_vals, t_vals, p2_mat, p2_err_mat; nbins=30)
 
-Perform finite-time scaling collapse of Anderson transition data.
+    Perform finite-time scaling collapse of Anderson transition data.
 
-# Arguments
-- `K_vals::Vector`: Kick strengths (length M).
-- `t_vals::Vector`: Times (length N).
-- `p2_mat::Matrix`: M×N matrix of ⟨p²⟩ values.
-- `p2_err_mat::Matrix`: M×N matrix of errors (same shape).
-- `nbins::Int`: Number of bins in Y direction (default = 30).
+    Arguments
+    - `K_vals::Vector`: Kick strengths (length M).
+    - `t_vals::Vector`: Times (length N).
+    - `p2_mat::Matrix`: M×N matrix of ⟨p²⟩ values.
+    - `p2_err_mat::Matrix`: M×N matrix of errors (same shape).
+    - `nbins::Int`: Number of bins in Y direction (default = 30).
 
-# Returns
-- `shifts::Vector`: Optimal horizontal shifts aᵢ = ln ξ(Kᵢ).
-- `(X, Y)`: Arrays of logarithmic coordinates.
-"""
-
-#filter transient data
-#t_vals, p2_mat, p2_err_mat = filter_Nkicks(t_vals, p2_mat, p2_err_mat; n_kicks_i=transient)
-""" Experimental data has a transients from where kicking takes effect. We firlter out this data to analyse new simulated data for
-earlier times"""
+    Returns
+    - `shifts::Vector`: Optimal horizontal shifts aᵢ = ln ξ(Kᵢ).
+    - `(X, Y)`: Arrays of logarithmic coordinates.
+=#
 
 #sampling data
 #K_vals_sampled, t_vals_sampled, p2_sampled, p2_err_sampled = finite_time_scaling_sampling(K_vals, t_vals, p2_mat, p2_err_mat; 
@@ -38,8 +33,9 @@ shifts_data, s_rel_data = finite_time_scaling(X_data, Y_data; nbins=50)
 _, shiftserr_data, _ = shifts_parametric_mc(t_vals, p2_mat, p2_err_mat; d=D, nbins=30, nmc=1000)
 
 #collapse
-perform_collapse(K_vals, X_data, Y_data, Yerr_data, shifts_data; data_type=data_type, raw=false, d=D, save=false, save_data=true)
-perform_collapse_quality(K_vals, X_data, Y_data, Yerr_data, shifts_data, s_rel_data, D, a_s, data_type; Kc_offset=4, plotshow=false)
+perform_collapse(K_vals, X_data, Y_data, Yerr_data, shifts_data; data_type=data_type, raw=false, d=D, save=false, save_data=false)
+println("Collapse quality tightness σ_rel = $(round(1/s_rel_data, digits=4))")
+#perform_collapse_quality(K_vals, X_data, Y_data, Yerr_data, shifts_data, s_rel_data, D, a_s, data_type; Kc_offset=2, plotshow=false)
 
 #sampled collapse
 

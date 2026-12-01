@@ -232,15 +232,16 @@ function perform_collapse_quality(K_vals, X, Y, Y_err, shifts, s_rel, d, a_s, da
 
     println("\n===== Collapse fit quality $(data_type), d=$(d), a_s=$(a_s), Kc_offset=$(Kc_offset) =====")
     println("χ2 red avg = $(round((χ2_red_diff + χ2_red_loc)/2, digits=4))")
-    println("χ2 red diff = $(round(χ2_red_diff, digits=4))")
-    println("χ2 red loc = $(round(χ2_red_loc, digits=4))")
+    #println("χ2 red diff = $(round(χ2_red_diff, digits=4))")
+    #println("χ2 red loc = $(round(χ2_red_loc, digits=4))")
     println("R² avg = $(round((R2_diff + R2_loc)/2, digits=4))")
-    println("R² diff = $(round(R2_diff, digits=4))")
-    println("R² loc = $(round(R2_loc, digits=4))")
+    #println("R² diff = $(round(R2_diff, digits=4))")
+    #println("R² loc = $(round(R2_loc, digits=4))")
     println("Slope err avg = $(round((err_diff + err_loc)/2, digits=4))")  
     println("Slope error diff = $(round(err_diff, digits=4))")
     println("Slope error loc = $(round(err_loc, digits=4))")
-    println("Collapse tightness quality σ_rel = $(round(s_rel, digits=4))")
+    println("Collapse tightness σ_rel = $(round(s_rel, digits=4))")
+    println("Collapse tightness σ_rel = $(round(1/s_rel, digits=4))")
 end 
 
 #critical Kc analysis from collapse shifts
