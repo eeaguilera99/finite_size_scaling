@@ -520,6 +520,8 @@ function finite_time_linear_scaling(K_vals, t_vals, p2_mat, p2_err_mat, dim; dat
     end
     println("\n===== Linear finite-time-scaling results $data_type d=$(dim), a_s=$(a_s), Δκfit=$(ΔKfit) =====")
     println("ν  = $(round(ν,digits=3)) ± $(round(ν_err,digits=3))")
+    println("Slope 1/dν = $(round(slope,digits=3)) ± $(round(slope_err,digits=3))")
+    println("dν = $(round(1/slope,digits=3)) ± $(round(1/(slope^2)*slope_err,digits=3))")
     println("Goodness of the fit")
     #println("χ2 loglog = $(round(chi2 ,digits=3))")
     println("χ2 red = $(round(reduced_chi2, digits=3))")
