@@ -4,19 +4,42 @@ using LaTeXStrings
 using LsqFit
 
 #plotting function for raw and collapsed data
-function perform_collapse(K_vals, X, Y, Yerr, shifts; raw=false, d=dim, data_type="", plot_label_b=false, ploterr=true, save=false, save_data=false)
+# ---------- NEW: two small helpers ----------
+# Colour of a curve as a function of its κ, using the same gradient as the colorbar
+function _kappa_color(K, K_vals, cmap)
+    Kmin, Kmax = extrema(K_vals)
+    t = Kmax > Kmin ? (K - Kmin) / (Kmax - Kmin) : 0.5
+    return cgrad(cmap)[t]
+end
+
+# Invisible point (alpha = 0) at an existing data location: it does not change the axis
+# limits, but it makes the plot draw a colorbar spanning (Kmin, Kmax)
+function _add_kappa_colorbar!(plt, K_vals, x0, y0, cmap)
+    scatter!(plt, [x0], [y0];
+        zcolor = [first(K_vals)], clims = extrema(K_vals), c = cmap,
+        markeralpha = 0, markerstrokealpha = 0, label = "",
+        colorbar = true, colorbar_title = "κ")
+end
+# --------------------------------------------
+
+function perform_collapse(K_vals, X, Y, Yerr, shifts; raw=false, d=dim, data_type="", plot_label_b=false, ploterr=true, save=false, save_data=false, cmap=:viridis)  # NEW: cmap kwarg
 
     if raw == true
         plt1 = plot(title=latexstring("Raw data $(data_type) \$d=$(d)\$, \$a_s=$(a_s)a_0\$"),
             xlabel=latexstring("\$\\ln(N_p^{-1/d})\$"), ylabel=latexstring("\$ \\ln (Λ)\$"))
         for (i,K) in enumerate(K_vals)
             if plot_label_b == true
-                plot_label = "K="*string(round(K, digits=3))
+                plot_label = "κ="*string(round(K, digits=3))
             else
                 plot_label = ""
             end
-            plot!(plt1, X[:], Y[i,:], yerror=Yerr[i,:], marker=:o, label=plot_label)
+            col = _kappa_color(K, K_vals, cmap)  # NEW
+            plot!(plt1, X[:], Y[i,:], yerror=Yerr[i,:], marker=:o, label=plot_label,
+                  color=col, markerstrokecolor=col)  # NEW: color
         end
+        # NEW: colorbar (anchor = first finite point of the first curve)
+        j = findfirst(isfinite, Y[1,:])
+        _add_kappa_colorbar!(plt1, K_vals, X[j], Y[1,j], cmap)
         if save == true
             savefig(plt1, "C:\\Users\\c7041417\\Documents\\Julia\\QKR\\finite_size_scaling\\plots\\Ex\\fss_raw_data_d=$(d)_a=$(a_s).pdf") 
         end 
@@ -29,22 +52,30 @@ function perform_collapse(K_vals, X, Y, Yerr, shifts; raw=false, d=dim, data_typ
     if ploterr == true
         for (i,K) in enumerate(K_vals)
             if plot_label_b == true
-                plot_label = "K="*string(round(K, digits=3))
+                plot_label = "κ="*string(round(K, digits=3))
             else
                 plot_label = ""
             end
-            plot!(plt2, X[:] .+ shifts[i], Y[i,:], yerror=Yerr[i,:], marker=:o, label=plot_label)
+            col = _kappa_color(K, K_vals, cmap)  # NEW
+            plot!(plt2, X[:] .+ shifts[i], Y[i,:], yerror=Yerr[i,:], marker=:o, label=plot_label,
+                  color=col, markerstrokecolor=col)  # NEW: color
         end
     else
         for (i,K) in enumerate(K_vals)
             if plot_label_b == true
-                plot_label = "K="*string(round(K, digits=3))
+                plot_label = "κ="*string(round(K, digits=3))
             else
                 plot_label = ""
             end
-            plot!(plt2, X[:] .+ shifts[i], Y[i,:], marker=:o, label=plot_label)
+            col = _kappa_color(K, K_vals, cmap)  # NEW
+            plot!(plt2, X[:] .+ shifts[i], Y[i,:], marker=:o, label=plot_label,
+                  color=col, markerstrokecolor=col)  # NEW: color
         end
     end
+    # NEW: colorbar
+    j = findfirst(isfinite, Y[1,:])
+    _add_kappa_colorbar!(plt2, K_vals, X[j] + shifts[1], Y[1,j], cmap)
+
     if save == true
         savefig(plt2, "C:\\Users\\c7041417\\Documents\\Julia\\QKR\\finite_size_scaling\\plots\\Ex\\fss_collapsed_data_d=$(d)_a=$(a_s).pdf")
     end
@@ -65,9 +96,10 @@ function perform_collapse(K_vals, X, Y, Yerr, shifts; raw=false, d=dim, data_typ
     display(plt2)
 end
 
-function perform_collapse2(K_vals, X_data, Y_data, Yerr_data, shifts, χ2, χ2_red, pbest, perr, D, a_s; showxi=true)
+function perform_collapse2(K_vals, X_data, Y_data, Yerr_data, shifts, χ2, χ2_red, pbest, perr, D, a_s; showxi=true, cmap=:viridis)  # NEW: cmap kwarg
     Kgrid = range(minimum(K_vals), maximum(K_vals), length=400)
     plt5 = plot(title="Scaling by Taylor fit \$d=$(D)\$, \$a_s=$(a_s)a_0\$", xlabel=latexstring("ln \$(ξ/t^{1/d})\$"), ylabel=latexstring("ln \$(Λ)\$"))
+    anchor = nothing  # NEW
     for i in eachindex(K_vals)
 
         #fixed K
@@ -95,6 +127,7 @@ function perform_collapse2(K_vals, X_data, Y_data, Yerr_data, shifts, χ2, χ2_r
         valid_data = isfinite.(X_collapse) .&
                 isfinite.(Y_actual)
 
+        col = _kappa_color(K, K_vals, cmap)  # NEW
         plot!(
             plt5,
             X_collapse[valid_data],
@@ -102,9 +135,16 @@ function perform_collapse2(K_vals, X_data, Y_data, Yerr_data, shifts, χ2, χ2_r
             yerror=Y_err_actual[valid_data],
             seriestype = :scatter,
             ms = 3,
-            label = ""
+            label = "",
+            color = col, markerstrokecolor = col  # NEW
         )
+        # NEW: remember a real data point for the colorbar anchor
+        if anchor === nothing && any(valid_data)
+            jj = findfirst(valid_data)
+            anchor = (X_collapse[jj], Y_actual[jj])
+        end
     end
+    _add_kappa_colorbar!(plt5, K_vals, anchor[1], anchor[2], cmap)  # NEW
     display(plt5)
     if showxi
         #plot localiation length ξ(k)
