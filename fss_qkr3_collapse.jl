@@ -48,10 +48,11 @@ perform_collapse_quality(K_vals, X_data, Y_data, Yerr_data, shifts_data, s_rel_d
 
 #perform_collapse(K_vals_sampled, X_data_sampled, Y_data_sampled, Yerr_data_sampled, shifts_data_sampled; data_type="Ex sampled", plot_label_b=false, raw=true, d=D, save=false)
 #perform_collapse_quality(K_vals_sampled, X_data_sampled, Y_data_sampled, Yerr_data_sampled, shifts_data_sampled, s_rel_data_sampled, D, a_s, "Ex sampled"; Kc_offset=1, plotshow=false)
-
+##
 #Kc analysis: Plotting localization length ξ(K) and fitting to find Kc
-#Kc_offset_index = 0 # index offset for initial Kc guess
-#fit_k_filter = 0 # number of low-K points to exclude from fit
+Kc_offset_index = -1 # index offset for initial Kc guess
+fit_k_filter = 0 # number of low-K points to exclude from fit
+Kc_1 = perform_Kc_anal(shifts_data, shiftserr_data, K_vals; data_type="Ex", d=D, n_k_filter=fit_k_filter, K_guess_index=Kc_offset_index, show_xierr=true, save_data=false)
 #Kc_1_sampled = perform_Kc_anal(shifts_data_sampled, shiftserr_data_sampled, K_vals_sampled; data_type="Ex sampled", d=D, n_k_filter=fit_k_filter, K_guess_index=Kc_offset_index, show_xierr=false, save=false)[4]
 #monte_carlo_sampling(K_vals, t_vals, p2_mat, p2_err_mat; d=D, n_kicks_i=transient, nbins=30, nmc=1000)
 
