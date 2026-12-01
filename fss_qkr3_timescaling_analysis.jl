@@ -166,6 +166,7 @@ function perform_collapse2(K_vals, X_data, Y_data, Yerr_data, shifts, χ2, χ2_r
     println("b1 = $(round(pbest[1], digits=3)) ± $(round(perr[1], digits=3))")
     println("κ_c = $(round(pbest[3], digits=3)) ± $(round(perr[3], digits=3))")
     println("ν = $(round(pbest[4], digits=3)) ± $(round(perr[4], digits=3))")
+    println("dν = $(round(D*pbest[4], digits=3)) ± $(round(D*perr[4], digits=3))")
     println("ξsat = $(round(pbest[6], digits=3)) ± $(round(perr[6], digits=3))")
     println("χ2 = $(round(χ2, digits=3)), χ2_red = $(round(χ2_red, digits=3))")
     

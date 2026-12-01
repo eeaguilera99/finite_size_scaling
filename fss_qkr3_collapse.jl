@@ -60,10 +60,13 @@ perform_collapse_quality(K_vals, X_data, Y_data, Yerr_data, shifts_data, s_rel_d
 
 ##
 #Scalling collapse Taylor fitting
-include("imp_data_ex.jl")
+#include("imp_data_ex.jl")
+
+D = 10  # spatial dimension
+transient = 5
 
 X_data, Y_data, Yerr_data = finite_time_scaling_data(t_vals, p2_mat, p2_err_mat; d=D, n_kicks_i=transient)
-V_guess = [1, 1, 1.2, 0.5, -20, 1] #(b1, b2, Kc, ν, F00, ξsat)
+V_guess = [1, 1, 1, 0.5, -20, 1] #(b1, b2, Kc, ν, F00, ξsat)
 pbest, perr, shifts_data, χ2, χ2_red, RSS = finite_time_scaling2(K_vals, t_vals, p2_mat, p2_err_mat, X_data, Y_data, Yerr_data, D, V_guess; transient=transient)
 perform_collapse2(K_vals, X_data, Y_data, Yerr_data, shifts_data, χ2, χ2_red, pbest, perr, D, a_s; showxi=false)
 println("RSS = $(round(RSS, digits=4))")
