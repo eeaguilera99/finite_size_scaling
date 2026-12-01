@@ -20,6 +20,10 @@ include("fss_qkr3_data_sampling.jl")
     - `(X, Y)`: Arrays of logarithmic coordinates.
 =#
 
+
+D = 3  # spatial dimension
+transient = 5
+
 #sampling data
 #K_vals_sampled, t_vals_sampled, p2_sampled, p2_err_sampled = finite_time_scaling_sampling(K_vals, t_vals, p2_mat, p2_err_mat; 
 #trans=transient, Kc_input=1.191, N_new=nothing, ΔK=0.06, t_new_early=10, Δt=25)
@@ -34,8 +38,8 @@ _, shiftserr_data, _ = shifts_parametric_mc(t_vals, p2_mat, p2_err_mat; d=D, nbi
 
 #collapse
 perform_collapse(K_vals, X_data, Y_data, Yerr_data, shifts_data; data_type=data_type, raw=false, d=D, save=false, save_data=false)
-println("Collapse quality tightness σ_rel = $(round(1/s_rel_data, digits=4))")
-#perform_collapse_quality(K_vals, X_data, Y_data, Yerr_data, shifts_data, s_rel_data, D, a_s, data_type; Kc_offset=2, plotshow=false)
+#println("Collapse quality tightness σ_rel = $(round(1/s_rel_data, digits=4))")
+perform_collapse_quality(K_vals, X_data, Y_data, Yerr_data, shifts_data, s_rel_data, D, a_s, data_type; Kc_offset=2, plotshow=false)
 
 #sampled collapse
 

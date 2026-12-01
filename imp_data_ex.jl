@@ -27,8 +27,8 @@ Perform finite-time scaling collapse of Anderson transition data.
 - `(X, Y)`: Arrays of logarithmic coordinates.
 """
 
-D = 3  # spatial dimension
-transient = 5
+#D = 5  # spatial dimension
+#transient = 5
 data_type = "Ex"
 
 #Scaling data
